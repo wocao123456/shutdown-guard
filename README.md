@@ -193,3 +193,6 @@ powershell -ExecutionPolicy Bypass -File C:\ProgramData\ShutdownGuard\verify.ps1
 - 备份当前配置：同上加 `-Backup`
 - 完整维护手册见仓库根目录 `MAINTENANCE.md`
 - 第二次完整性检查记录见 `SECOND-CHECK.md`
+## 事件记录
+
+- 2026-12-09 13:26 意外断电 / 13:49 重启：日志只有 Kernel-Power 41（BugcheckCode=0）和 6008，没有 1074/6006，无 dump。属于宿主机侧 hard power off，客户机无法拦截。详见 `INCIDENT-2026-12-09-1349.md`。
