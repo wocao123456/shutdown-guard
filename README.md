@@ -170,3 +170,19 @@ ShutdownGuard —— 天翼云电脑“待机/空闲自动关机”防护
      已是禁用睡眠/休眠/快速启动的状态；
    - HKU\...\Explorer\Shutdown\CleanShutdown=0：只是上次关机未清理标记。
 8. 注册表审计完整输出：C:\ProgramData\ShutdownGuard\registry-audit.txt
+## 安装后自检
+
+运行：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File C:\ProgramData\ShutdownGuard\verify.ps1
+```
+
+逐项检查：服务、守门进程、电源按钮=0、ShutdownFast=0、WaitToKillServiceTimeout=60000、shutdown.exe IFEO、powercfg 电源请求、计划任务、NoClose、NoLockScreen。全部显示 `PASS` 即安装完成。
+
+## 安装/恢复脚本使用方法
+
+- 安装：解压后右键 `install.bat` → 以管理员身份运行；或管理员 PowerShell：
+  `powershell -ExecutionPolicy Bypass -File .\install.ps1`
+- 验证：`powershell -ExecutionPolicy Bypass -File C:\ProgramData\ShutdownGuard\verify.ps1`
+- 恢复：`powershell -ExecutionPolicy Bypass -File C:\ProgramData\ShutdownGuard\restore.ps1`
