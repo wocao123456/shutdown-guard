@@ -186,3 +186,10 @@ powershell -ExecutionPolicy Bypass -File C:\ProgramData\ShutdownGuard\verify.ps1
   `powershell -ExecutionPolicy Bypass -File .\install.ps1`
 - 验证：`powershell -ExecutionPolicy Bypass -File C:\ProgramData\ShutdownGuard\verify.ps1`
 - 恢复：`powershell -ExecutionPolicy Bypass -File C:\ProgramData\ShutdownGuard\restore.ps1`
+## 后续维护
+
+- 日常巡检：`powershell -ExecutionPolicy Bypass -File C:\ProgramData\ShutdownGuard\maintenance.ps1`
+- 巡检并自动修复：同上加 `-Repair`
+- 备份当前配置：同上加 `-Backup`
+- 完整维护手册见仓库根目录 `MAINTENANCE.md`
+- 第二次完整性检查记录见 `SECOND-CHECK.md`

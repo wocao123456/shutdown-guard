@@ -26,7 +26,7 @@ Add-MpPreference -ExclusionProcess 'ShutdownGuard.exe' -ErrorAction SilentlyCont
 Write-Host '=== [3/10] Copy and unblock files ==='
 $copyList = @(
     'ShutdownGuard.cs','ShutdownGuard.exe','ShutdownTest.cs','ShutdownTest.exe',
-    'watchdog.ps1','restore.ps1','verify.ps1','README.md',
+    'watchdog.ps1','restore.ps1','verify.ps1','maintenance.ps1','install.ps1','README.md','MAINTENANCE.md','SECOND-CHECK.md',
     'registry-audit.txt','shutdown-fix-report.md'
 )
 foreach ($f in $copyList) {
@@ -85,6 +85,8 @@ New-Item -Path $ifeo -Force | Out-Null
 Set-ItemProperty -Path $ifeo -Name 'Debugger' -Value "`"$dir\ShutdownGuard.exe`" --block" -Type String
 
 Write-Host '=== [9/10] Apply power / lock / shutdown settings ==='
+powercfg.exe /hibernate off | Out-Null
+auditpol /set /subcategory:"{0CCE922B-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable | Out-Null
 powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "$dir\watchdog.ps1" | Out-Null
 
 Write-Host '=== [10/10] Start session guard and verify ==='

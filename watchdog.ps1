@@ -50,9 +50,22 @@ powercfg.exe /setacvalueindex SCHEME_CURRENT 4f971e89-eebd-4455-a8de-9e59040e734
 powercfg.exe /setdcvalueindex SCHEME_CURRENT 4f971e89-eebd-4455-a8de-9e59040e7347 7648efa3-dd9c-4e3e-b566-50f929386280 0 | Out-Null
 powercfg.exe /setactive SCHEME_CURRENT | Out-Null
 powercfg.exe /change standby-timeout-ac 0 | Out-Null
+powercfg.exe /change standby-timeout-dc 0 | Out-Null
 powercfg.exe /change hibernate-timeout-ac 0 | Out-Null
+powercfg.exe /change hibernate-timeout-dc 0 | Out-Null
 powercfg.exe /change monitor-timeout-ac 0 | Out-Null
+powercfg.exe /change monitor-timeout-dc 0 | Out-Null
 powercfg.exe /change disk-timeout-ac 0 | Out-Null
+powercfg.exe /change disk-timeout-dc 0 | Out-Null
+powercfg.exe /hibernate off | Out-Null
+reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Power" /v HibernateEnabled /t REG_DWORD /d 0 /f | Out-Null
+reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Power" /v HibernateEnabledDefault /t REG_DWORD /d 0 /f | Out-Null
+reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp" /v MaxIdleTime /t REG_DWORD /d 0 /f | Out-Null
+reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp" /v MaxDisconnectionTime /t REG_DWORD /d 0 /f | Out-Null
+reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp" /v MaxLoginTime /t REG_DWORD /d 0 /f | Out-Null
+reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\Console" /v MaxIdleTime /t REG_DWORD /d 0 /f | Out-Null
+reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\Console" /v MaxDisconnectionTime /t REG_DWORD /d 0 /f | Out-Null
+reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\Console" /v MaxLoginTime /t REG_DWORD /d 0 /f | Out-Null
 
 # 4. 更新状态文件
 if (Test-Path "C:\ProgramData\ShutdownGuard\ShutdownGuard.exe") { & "C:\ProgramData\ShutdownGuard\ShutdownGuard.exe" --status | Out-Null }
