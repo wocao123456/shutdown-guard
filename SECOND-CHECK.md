@@ -12,7 +12,7 @@
 
 | 检查项 | 结果 | 说明 |
 |---|---|---|
-| 仓库文件数量 | PASS | 12 个主文件（本次新增 maintenance / MAINTENANCE / SECOND-CHECK 后为 15 个） |
+| 仓库文件数量 | PASS | 主文件 17 个（含本次新增 maintenance / MAINTENANCE / SECOND-CHECK / INCIDENT / GLOBAL-SCAN） |
 | 远端 blob SHA 与本地一致 | PASS | 全部逐文件比对 |
 | Release ZIP 下载 SHA-256 一致 | PASS | v1.2.0 已验证；v1.3.0 本次重新生成 |
 | 源码 + 编译好的 exe 均已上传 | PASS | `ShutdownGuard.cs` + `ShutdownGuard.exe` |

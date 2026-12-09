@@ -196,3 +196,7 @@ powershell -ExecutionPolicy Bypass -File C:\ProgramData\ShutdownGuard\verify.ps1
 ## 事件记录
 
 - 2026-12-09 13:26 意外断电 / 13:49 重启：日志只有 Kernel-Power 41（BugcheckCode=0）和 6008，没有 1074/6006，无 dump。属于宿主机侧 hard power off，客户机无法拦截。详见 `INCIDENT-2026-12-09-1349.md`。
+## 全机扫描记录
+
+- 2026-12-09 全机扫描：未发现遗漏的本地关机触发器；13:26 为宿主机 hard power off / 实例重建，客户机无法拦截。
+- 详见 `GLOBAL-SCAN-2026-12-09.md`。

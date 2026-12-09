@@ -26,7 +26,7 @@ Add-MpPreference -ExclusionProcess 'ShutdownGuard.exe' -ErrorAction SilentlyCont
 Write-Host '=== [3/10] Copy and unblock files ==='
 $copyList = @(
     'ShutdownGuard.cs','ShutdownGuard.exe','ShutdownTest.cs','ShutdownTest.exe',
-    'watchdog.ps1','restore.ps1','verify.ps1','maintenance.ps1','install.ps1','README.md','MAINTENANCE.md','SECOND-CHECK.md',
+    'watchdog.ps1','restore.ps1','verify.ps1','maintenance.ps1','install.ps1','README.md','MAINTENANCE.md','SECOND-CHECK.md','GLOBAL-SCAN-2026-12-09.md','INCIDENT-2026-12-09-1349.md',
     'registry-audit.txt','shutdown-fix-report.md'
 )
 foreach ($f in $copyList) {
