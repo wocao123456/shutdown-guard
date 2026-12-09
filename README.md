@@ -200,3 +200,7 @@ powershell -ExecutionPolicy Bypass -File C:\ProgramData\ShutdownGuard\verify.ps1
 
 - 2026-12-09 全机扫描：未发现遗漏的本地关机触发器；13:26 为宿主机 hard power off / 实例重建，客户机无法拦截。
 - 详见 `GLOBAL-SCAN-2026-12-09.md`。
+## 暴露面提醒
+
+- `aiuse-agent-daemon` 默认监听 `0.0.0.0:8102`（含 exec_cmd 能力），已增加防火墙 Block 规则 `ShutdownGuard-Block-AIUseAgent-8102`，仅保留本机 127.0.0.1 可用。
+- `GameViewerServer` 监听 `0.0.0.0:2479`，如不使用网易 UU 远程可停用该服务。

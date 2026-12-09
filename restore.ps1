@@ -48,6 +48,7 @@ reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" /v
 reg delete "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v InactivityTimeoutSecs /f | Out-Null
 reg delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\Personalization" /v NoLockScreen /f | Out-Null
 
+Remove-NetFirewallRule -DisplayName "ShutdownGuard-Block-AIUseAgent-8102" -ErrorAction SilentlyContinue
 Write-Host '[7/7] 移除 Defender 排除并清理开关文件...'
 Remove-MpPreference -ExclusionPath $dir -ErrorAction SilentlyContinue
 Remove-MpPreference -ExclusionProcess 'ShutdownGuard.exe' -ErrorAction SilentlyContinue

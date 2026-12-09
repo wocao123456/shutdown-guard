@@ -87,6 +87,8 @@ Set-ItemProperty -Path $ifeo -Name 'Debugger' -Value "`"$dir\ShutdownGuard.exe`"
 Write-Host '=== [9/10] Apply power / lock / shutdown settings ==='
 powercfg.exe /hibernate off | Out-Null
 auditpol /set /subcategory:"{0CCE922B-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable | Out-Null
+$fw = Get-NetFirewallRule -DisplayName 'ShutdownGuard-Block-AIUseAgent-8102' -ErrorAction SilentlyContinue
+if (-not $fw) { New-NetFirewallRule -DisplayName 'ShutdownGuard-Block-AIUseAgent-8102' -Direction Inbound -Protocol TCP -LocalPort 8102 -Action Block -Profile Any -Description 'Block remote AIUseAgentDaemon exec API' | Out-Null }
 powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "$dir\watchdog.ps1" | Out-Null
 
 Write-Host '=== [10/10] Start session guard and verify ==='

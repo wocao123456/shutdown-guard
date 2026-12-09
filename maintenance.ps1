@@ -63,6 +63,8 @@ secedit /export /areas USER_RIGHTS /cfg $policyFile 2>&1 | Out-Null
 $policyText = Get-Content $policyFile -Raw -Encoding Unicode -ErrorAction SilentlyContinue
 $badPolicy = $policyText -match '(?m)^SeShutdownPrivilege\s*=\s*\S'
 Add-Result 'SeShutdownPrivilege' (-not $badPolicy) 'policy empty (expect empty)'
+$fw = Get-NetFirewallRule -DisplayName 'ShutdownGuard-Block-AIUseAgent-8102' -ErrorAction SilentlyContinue
+Add-Result 'AI daemon 8102 block' ($fw -and $fw.Action -eq 'Block') "action=$(if($fw){$fw.Action}else{'Missing'})"
 
 if ($Backup) {
     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'

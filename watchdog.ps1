@@ -59,6 +59,8 @@ powercfg.exe /change disk-timeout-ac 0 | Out-Null
 powercfg.exe /change disk-timeout-dc 0 | Out-Null
 powercfg.exe /hibernate off | Out-Null
 reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Power" /v HibernateEnabled /t REG_DWORD /d 0 /f | Out-Null
+$fw = Get-NetFirewallRule -DisplayName 'ShutdownGuard-Block-AIUseAgent-8102' -ErrorAction SilentlyContinue
+if (-not $fw) { New-NetFirewallRule -DisplayName 'ShutdownGuard-Block-AIUseAgent-8102' -Direction Inbound -Protocol TCP -LocalPort 8102 -Action Block -Profile Any -Description 'Block remote AIUseAgentDaemon exec API' | Out-Null }
 reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Power" /v HibernateEnabledDefault /t REG_DWORD /d 0 /f | Out-Null
 reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp" /v MaxIdleTime /t REG_DWORD /d 0 /f | Out-Null
 reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp" /v MaxDisconnectionTime /t REG_DWORD /d 0 /f | Out-Null

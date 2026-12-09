@@ -1,4 +1,4 @@
-# 全机扫描报告（2026-12-09）
+﻿# 全机扫描报告（2026-12-09）
 
 ## 扫描范围
 
@@ -76,3 +76,16 @@
 2. 13:26 这次不是 Windows 关机，是宿主机侧 **hard power off / 实例重建**；客户机内无法拦截，也没有任何用户态 Hook 可以阻止宿主机的断电/销毁。
 3. 要彻底避免这类重启，只能在云控制台关闭空闲关机/定时关机策略，或在另一台常开设备上运行平台侧“旁观者心跳”保活（需要账号协议/凭据）。
 4. 重启后 ShutdownGuard 已自动恢复：服务 RUNNING、Session 0 服务 + Session 1 守门进程各 1 个，`maintenance.ps1` 15 项全部 PASS。
+
+## 额外发现（不是关机原因，但属于暴露面）
+
+1. `aiuse-agent-daemon` 监听 `0.0.0.0:8102`，并有一条 `aiuse-agent-daemon` 入站 Allow 防火墙规则。
+   - 该服务能力包括 `exec_cmd`（cmd.exe，900 秒超时）、`desktop_control`、`screenshot`。
+   - 这是本地 AI 工具的控制接口；如果对外网开放，属于远程命令执行面。
+   - 已在防火墙增加 `ShutdownGuard-Block-AIUseAgent-8102` 入站 Block 规则，保留本机 127.0.0.1 调用。
+   - 日志中没有发现 13:26 前后有外部 `/exec` 请求；不是本次关机原因。
+
+2. `GameViewerServer` 监听 `0.0.0.0:2479` 和 `192.168.1.184:2477`，属于网易 UU 远程桌面服务。
+   - 不是关机原因；如果不需要远程控制，建议在服务里停用 GameViewerService 或限制端口。
+
+3. `clink_agent_data` 只监听 `127.0.0.1:9002/49002`，没有对外暴露；本地 TCP 连接测试也不会改变 `ClientConnected`。
