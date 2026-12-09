@@ -49,7 +49,11 @@ if (Test-Path $csc) {
 }
 
 Write-Host '=== [5/10] Backup and tighten user rights ==='
-secedit /export /areas USER_RIGHTS /cfg "$dir\secpol_before.inf" 2>&1 | Out-Null
+if (-not (Test-Path "$dir\secpol_before.inf")) {
+    secedit /export /areas USER_RIGHTS /cfg "$dir\secpol_before.inf" 2>&1 | Out-Null
+} else {
+    Write-Host 'Existing secpol_before.inf kept (original user-rights backup).'
+}
 $pol = Get-Content "$dir\secpol_before.inf" -Raw -Encoding Unicode
 $pol = $pol -replace '(?m)^SeShutdownPrivilege\s*=.*$', 'SeShutdownPrivilege ='
 $pol = $pol -replace '(?m)^SeRemoteShutdownPrivilege\s*=.*$', 'SeRemoteShutdownPrivilege ='
